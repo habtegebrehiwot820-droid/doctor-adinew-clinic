@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doctor Adinew Clinic | Excellence in Healthcare</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  html { scroll-behavior: smooth; }
+  body { background: #f8fafc; color: #1e293b; line-height: 1.6; }
+  a { text-decoration: none; }
+
+  /* Top Utility Bar */
+  .top-bar { background: #0f2942; color: #e2e8f0; font-size: 13px; padding: 8px 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .top-bar span strong { color: #38bdf8; }
+
+  /* Main Navigation */
+  header { background: #ffffff; padding: 14px 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 15px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 800; color: #0f2942; }
+  .brand-icon { background: #0284c7; color: #fff; width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; }
+  .brand span { color: #0284c7; }
+  nav { display: flex; align-items: center; gap: 22px; }
+  nav a { color: #334155; font-weight: 600; font-size: 14px; transition: color 0.2s; }
+  nav a:hover { color: #0284c7; }
+  .nav-actions { display: flex; align-items: center; gap: 10px; }
+  .lang-btn { background: #f1f5f9; color: #0f2942; border: 1px solid #cbd5e1; padding: 7px 13px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 13px; }
+  .nav-cta { background: #0284c7; color: #ffffff; padding: 9px 18px; border-radius: 50px; font-size: 13px; font-weight: 700; }
+
+  /* Hero Section */
+  .hero { background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); padding: 56px 5% 96px; }
+  .hero-grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
+  .badge { display: inline-block; background: #bae6fd; color: #0369a1; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 50px; margin-bottom: 14px; letter-spacing: 0.5px; }
+  .hero h1 { font-size: 38px; line-height: 1.2; color: #0f2942; margin-bottom: 16px; font-weight: 800; }
+  .hero h1 span { color: #0284c7; border-bottom: 4px solid #38bdf8; }
+  .hero p { font-size: 16px; color: #475569; margin-bottom: 26px; max-width: 520px; }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 32px; }
+  .btn-primary { background: #0284c7; color: #ffffff; padding: 13px 26px; border-radius: 50px; font-weight: 700; font-size: 15px; box-shadow: 0 6px 16px rgba(2,132,199,0.28); }
+  .btn-outline { background: #ffffff; color: #0f2942; border: 1.5px solid #cbd5e1; padding: 13px 24px; border-radius: 50px; font-weight: 700; font-size: 15px; }
+  .stats { display: flex; gap: 28px; flex-wrap: wrap; }
+  .stat-item h3 { font-size: 24px; color: #0284c7; font-weight: 800; }
+  .stat-item p { font-size: 13px; color: #64748b; margin: 0; }
+
+  /* Hero Visual Doctor Photo Card */
+  .hero-visual {
+    position: relative; border-radius: 20px; overflow: hidden;
+    box-shadow: 0 18px 36px rgba(15,41,66,0.18); background: #0f2942; min-height: 360px;
+  }
+  .hero-visual img {
+    width: 100%; height: 380px; object-fit: cover; object-position: top center; display: block;
+  }
+  .slot-float {
+    position: absolute; top: 18px; right: 18px; background: #ffffff; color: #0f2942;
+    padding: 10px 16px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  }
+  .doc-float {
+    position: absolute; bottom: 18px; left: 18px; background: rgba(255,255,255,0.96); color: #0f2942;
+    padding: 12px 18px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  }
+
+  /* Overlapping 3 Info Cards */
+  .quick-cards { max-width: 1120px; margin: -52px auto 40px; padding: 0 5%; display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 20px; position: relative; z-index: 10; }
+  .q-card { background: #ffffff; padding: 24px; border-radius: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.06); border-top: 4px solid #0284c7; }
+  .q-card small { color: #0284c7; font-weight: 700; text-transform: uppercase; font-size: 11px; letter-spacing: 0.6px; }
+  .q-card h3 { font-size: 19px; color: #0f2942; margin: 4px 0 10px; }
+  .q-card p { font-size: 14px; color: #64748b; margin-bottom: 14px; }
+  .hours-row { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 1px dashed #e2e8f0; color: #334155; }
+
+  /* Sections */
+  .section { max-width: 1120px; margin: 0 auto; padding: 48px 5%; }
+  .sec-head { text-align: center; max-width: 640px; margin: 0 auto 36px; }
+  .sec-tag { color: #0284c7; font-size: 12px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; display: block; margin-bottom: 6px; }
+  .sec-head h2 { font-size: 28px; color: #0f2942; margin-bottom: 10px; }
+  .sec-head p { color: #64748b; font-size: 15px; }
+
+  /* About Card */
+  .about-box { background: #ffffff; border-radius: 18px; padding: 34px; box-shadow: 0 8px 24px rgba(0,0,0,0.05); display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; align-items: center; }
+  .about-points { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+  .about-point { background: #f0f9ff; color: #0f2942; padding: 10px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 600; border-left: 3px solid #0284c7; }
+  .about-highlight { background: linear-gradient(135deg, #0f2942, #0284c7); color: #ffffff; padding: 26px; border-radius: 14px; }
+  .about-highlight h3 { font-size: 20px; margin-bottom: 8px; }
+  .about-highlight p { font-size: 14px; color: #e0f2fe; }
+
+  /* Departments Grid */
+  .dept-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .dept-card { background: #ffffff; padding: 24px; border-radius: 14px; box-shadow: 0 4px 16px rgba(0,0,0,0.04); transition: transform 0.2s; }
+  .dept-card:hover { transform: translateY(-4px); }
+  .dept-icon { width: 44px; height: 44px; background: #e0f2fe; color: #0284c7; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; margin-bottom: 14px; }
+  .dept-card h3 { font-size: 18px; color: #0f2942; margin-bottom: 8px; }
+  .dept-card p { font-size: 14px; color: #475569; }
+
+  /* Appointment Form */
+  .book-wrap { background: #ffffff; border-radius: 18px; padding: 34px; box-shadow: 0 10px 30px rgba(0,0,0,0.06); max-width: 640px; margin: 0 auto; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  label { display: block; font-size: 13px; font-weight: 700; color: #334155; margin-top: 12px; }
+  input, select { width: 100%; padding: 11px 12px; margin-top: 5px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 15px; background: #f8fafc; }
+  .submit-btn { width: 100%; margin-top: 20px; padding: 14px; background: #0284c7; color: #ffffff; border: none; border-radius: 50px; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .submit-btn:hover { background: #0369a1; }
+  .form-msg { margin-top: 14px; padding: 12px; border-radius: 8px; background: #dcfce7; color: #166534; font-size: 14px; font-weight: 600; display: none; text-align: center; }
+
+  /* Footer & Social Media */
+  footer { background: #0f2942; color: #cbd5e1; padding: 44px 5% 24px; margin-top: 50px; }
+  .footer-grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; padding-bottom: 28px; border-bottom: 1px solid #1e3a5f; }
+  .footer-grid h4 { color: #ffffff; font-size: 16px; margin-bottom: 12px; }
+  .footer-grid p, .footer-grid a { font-size: 14px; color: #94a3b8; display: block; margin-bottom: 6px; }
+  .social-links { display: flex; gap: 10px; margin-top: 12px; }
+  .social-btn { width: 36px; height: 36px; border-radius: 50%; background: #1e3a5f; color: #ffffff; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: bold; transition: background 0.2s; }
+  .social-btn:hover { background: #0284c7; }
+  .bottom-credit { max-width: 1120px; margin: 18px auto 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 13px; color: #94a3b8; }
+  .designer-tag { color: #38bdf8; font-weight: 600; }
+
+  @media (max-width: 768px) {
+    .hero-grid, .about-box { grid-template-columns: 1fr; }
+    nav { display: none; }
+    .hero h1 { font-size: 30px; }
+    .form-grid, .about-points { grid-template-columns: 1fr; }
+  }
+
+  /* ==================== CHATBOT WIDGET ==================== */
+  .dac-chat-launcher {
+    position: fixed; bottom: 72px; right: 20px; z-index: 9999;
+    background: linear-gradient(135deg, #0284c7, #0f2942); color: #ffffff;
+    border: none; border-radius: 50px; padding: 12px 18px;
+    display: flex; align-items: center; gap: 10px; cursor: pointer;
+    box-shadow: 0 10px 25px rgba(2, 132, 199, 0.35);
+    font-weight: 700; font-size: 14px; transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .dac-chat-launcher:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(2, 132, 199, 0.45); }
+  .dac-pulse { width: 10px; height: 10px; background: #4ade80; border-radius: 50%; box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.3); }
+
+  .dac-chat-box {
+    position: fixed; bottom: 130px; right: 20px; z-index: 9999;
+    width: 350px; max-width: calc(100vw - 24px); height: 440px; max-height: calc(100vh - 150px);
+    background: #ffffff; border-radius: 18px;
+    box-shadow: 0 18px 45px rgba(15, 41, 66, 0.24);
+    display: none; flex-direction: column; overflow: hidden; border: 1px solid #e2e8f0;
+  }
+  .dac-chat-box.open { display: flex; animation: dacSlideUp 0.22s ease-out; }
+  @keyframes dacSlideUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+  .dac-chat-header {
+    background: linear-gradient(135deg, #0f2942, #0284c7); color: #ffffff;
+    padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .dac-header-info { display: flex; align-items: center; gap: 10px; }
+  .dac-bot-avatar {
+    width: 38px; height: 38px; border-radius: 50%; overflow: hidden;
+    border: 2px solid #bae6fd; background: #e0f2fe; flex-shrink: 0;
+  }
+  .dac-bot-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .dac-header-info h4 { font-size: 14px; margin: 0; font-weight: 700; }
+  .dac-header-info small { font-size: 11px; color: #bae6fd; display: block; }
+  .dac-header-actions { display: flex; align-items: center; gap: 8px; }
+  .dac-lang-switch {
+    background: rgba(255,255,255,0.18); color: #ffffff; border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 6px; padding: 4px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+  .dac-close-btn { background: transparent; border: none; color: #ffffff; font-size: 22px; cursor: pointer; line-height: 1; }
+
+  .dac-messages { flex: 1; padding: 14px; overflow-y: auto; background: #f8fafc; display: flex; flex-direction: column; gap: 10px; }
+  .dac-msg { max-width: 85%; padding: 10px 13px; border-radius: 14px; font-size: 13.5px; line-height: 1.45; word-wrap: break-word; white-space: pre-line; }
+  .dac-msg.bot { align-self: flex-start; background: #ffffff; color: #1e293b; border: 1px solid #e2e8f0; border-bottom-left-radius: 4px; }
+  .dac-msg.user { align-self: flex-end; background: #0284c7; color: #ffffff; border-bottom-right-radius: 4px; }
+
+  .dac-quick-replies { padding: 8px 12px; background: #f1f5f9; border-top: 1px solid #e2e8f0; display: flex; gap: 6px; overflow-x: auto; white-space: nowrap; }
+  .dac-quick-btn { background: #ffffff; color: #0284c7; border: 1px solid #bae6fd; padding: 6px 11px; border-radius: 50px; font-size: 12px; font-weight: 600; cursor: pointer; flex-shrink: 0; }
+  .dac-quick-btn:hover { background: #e0f2fe; }
+
+  .dac-input-bar { padding: 10px 12px; background: #ffffff; border-top: 1px solid #e2e8f0; display: flex; gap: 8px; align-items: center; }
+  .dac-input-bar input { flex: 1; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 50px; font-size: 13.5px; outline: none; margin: 0; background: #f8fafc; width: auto; }
+  .dac-input-bar input:focus { border-color: #0284c7; background: #ffffff; }
+  .dac-send-btn { background: #0284c7; color: #ffffff; border: none; border-radius: 50%; width: 36px; height: 36px; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .dac-send-btn:hover { background: #0369a1; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <span>📍 Wolaita Sodo, Ethiopia &nbsp;|&nbsp; ✉️ info@d*****.com</span>
+  <span>Emergency &amp; Appointment: <strong>+251 911 ****</strong></span>
+</div>
+
+<header>
+  <div class="brand">
+    <div class="brand-icon">+</div>
+    Doctor Adinew <span>Clinic</span>
+  </div>
+  <nav>
+    <a href="#home" id="navHome">Home</a>
+    <a href="#about" id="navAbout">About</a>
+    <a href="#services" id="navServices">Departments</a>
+    <a href="#doctors" id="navDoctors">Doctors</a>
+    <a href="#book" id="navBook">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <button type="button" class="lang-btn" id="langBtn" onclick="toggleLang()">አማርኛ</button>
+    <a href="#book" class="nav-cta" id="navCta">Appointment</a>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div>
+      <span class="badge" id="heroBadge">TRUSTED MEDICAL CARE</span>
+      <h1 id="heroTitle">Excellence in <span>Healthcare</span> With Compassionate Care</h1>
+      <p id="heroSub">Doctor Adinew Clinic delivers modern diagnostics, specialist consultations, and patient-centered treatment for families across our community.</p>
+      <div class="hero-btns">
+        <a href="#book" class="btn-primary" id="heroBtn1">Book Appointment</a>
+        <a href="#services" class="btn-outline" id="heroBtn2">Explore Services</a>
+      </div>
+      <div class="stats">
+        <div class="stat-item"><h3>15+</h3><p id="st1">Years Experience</p></div>
+        <div class="stat-item"><h3>5,000+</h3><p id="st2">Patients Treated</p></div>
+        <div class="stat-item"><h3>24/7</h3><p id="st3">Medical Support</p></div>
+      </div>
+    </div>
+
+    <div class="hero-visual" id="doctors">
+      <img src="doctor.jpg" alt="Dr. Adinew - Lead Medical Director">
+      <div class="slot-float">
+        <small style="color:#64748b; font-weight:600; display:block; font-size:11px;" id="nextAvailLbl">Next Available Slot</small>
+        <strong style="color:#0284c7; font-size:14px;" id="nextAvailTime">Today, 2:30 PM</strong>
+      </div>
+      <div class="doc-float">
+        <strong style="font-size:16px; display:block;">Dr. Adinew</strong>
+        <small style="color:#475569; font-size:12.5px;" id="docRole">Lead Medical Director &amp; Specialist</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Overlapping 3 Info Cards -->
+<div class="quick-cards">
+  <div class="q-card">
+    <small id="qc1Tag">Emergency Care</small>
+    <h3 id="qc1Title">24/7 Urgent Support</h3>
+    <p id="qc1Desc">Immediate medical attention and rapid triage for urgent health concerns.</p>
+    <strong style="color:#0284c7; font-size:15px;">📞 +251 911 ****</strong>
+  </div>
+  <div class="q-card">
+    <small id="qc2Tag">Opening Hours</small>
+    <h3 id="qc2Title">Clinic Schedule</h3>
+    <div class="hours-row"><span id="hr1Day">Mon - Fri</span><span>8:00 AM - 8:00 PM</span></div>
+    <div class="hours-row"><span id="hr2Day">Saturday</span><span>8:30 AM - 6:00 PM</span></div>
+    <div class="hours-row" style="border:none;"><span id="hr3Day">Sunday</span><span id="hr3Time">Emergency Only</span></div>
+  </div>
+  <div class="q-card">
+    <small id="qc3Tag">Visit Us</small>
+    <h3 id="qc3Title">Wolaita Sodo Location</h3>
+    <p id="qc3Desc">Conveniently located with modern lab facilities and comfortable waiting rooms.</p>
+    <a href="#book" style="color:#0284c7; font-weight:700; font-size:14px;" id="qc3Link">Schedule a Visit →</a>
+  </div>
+</div>
+
+<!-- About Section -->
+<section class="section" id="about">
+  <div class="sec-head">
+    <span class="sec-tag" id="aboutTag">ABOUT OUR CLINIC</span>
+    <h2 id="aboutTitle">Modern Medical Standards With Personal Care</h2>
+    <p id="aboutSub">Trusted by families in Wolaita Sodo for accurate diagnostics, ethical care, and continuous patient follow-up.</p>
+  </div>
+  <div class="about-box">
+    <div>
+      <p id="aboutDesc" style="color:#475569; font-size:15px;">Led by Dr. Adinew, our clinic combines experienced clinical judgment with modern laboratory and imaging services so patients get clear answers and effective treatment under one roof.</p>
+      <div class="about-points">
+        <div class="about-point" id="ap1">✓ Same-Day Lab Results</div>
+        <div class="about-point" id="ap2">✓ Qualified Specialists</div>
+        <div class="about-point" id="ap3">✓ Clean &amp; Caring Environment</div>
+        <div class="about-point" id="ap4">✓ Affordable Family Care</div>
+      </div>
+    </div>
+    <div class="about-highlight">
+      <h3 id="ahTitle">Patient-First Promise</h3>
+      <p id="ahDesc">Every patient receives unhurried consultation, clear explanations, and respectful medical attention from arrival to recovery.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Departments Section -->
+<section class="section" id="services">
+  <div class="sec-head">
+    <span class="sec-tag" id="deptTag">OUR SERVICES</span>
+    <h2 id="deptHeadTitle">Our Medical Departments</h2>
+    <p id="deptHeadSub">Comprehensive healthcare services delivered with modern diagnostic technology and experienced specialists.</p>
+  </div>
+  <div class="dept-grid">
+    <div class="dept-card">
+      <div class="dept-icon">🩺</div>
+      <h3 id="d1Title">General Medicine</h3>
+      <p id="d1Desc">Complete health checkups, chronic disease management, and primary family care.</p>
+    </div>
+    <div class="dept-card">
+      <div class="dept-icon">👶</div>
+      <h3 id="d2Title">Pediatrics</h3>
+      <p id="d2Desc">Gentle, specialized medical care, immunizations, and growth monitoring for children.</p>
+    </div>
+    <div class="dept-card">
+      <div class="dept-icon">🔬</div>
+      <h3 id="d3Title">Laboratory &amp; Diagnostics</h3>
+      <p id="d3Desc">Fast, accurate blood tests, ultrasound imaging, and same-day diagnostic results.</p>
+    </div>
+    <div class="dept-card">
+      <div class="dept-icon">❤️</div>
+      <h3 id="d4Title">Maternal &amp; Family Health</h3>
+      <p id="d4Desc">Prenatal consultations, women's wellness exams, and personalized family health guidance.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Appointment Section -->
+<section class="section" id="book">
+  <div class="sec-head">
+    <span class="sec-tag" id="bookTag">ONLINE RESERVATION</span>
+    <h2 id="bookTitle">Book an Appointment</h2>
+    <p id="bookSub">Reserve your consultation online and our reception team will confirm your visit shortly.</p>
+  </div>
+  <div class="book-wrap">
+    <form id="bookingForm" onsubmit="submitBooking(event)">
+      <div class="form-grid">
+        <div>
+          <label for="pName" id="lblName">Full Name</label>
+          <input type="text" id="pName" required placeholder="Abebe Kebede">
+        </div>
+        <div>
+          <label for="pPhone" id="lblPhone">Phone Number</label>
+          <input type="tel" id="pPhone" required placeholder="+251 911 ...">
+        </div>
+      </div>
+      <div class="form-grid">
+        <div>
+          <label for="pDept" id="lblDept">Department</label>
+          <select id="pDept">
+            <option value="General Medicine">General Medicine</option>
+            <option value="Pediatrics">Pediatrics</option>
+            <option value="Laboratory & Diagnostics">Laboratory &amp; Diagnostics</option>
+            <option value="Maternal & Family Health">Maternal &amp; Family Health</option>
+          </select>
+        </div>
+        <div>
+          <label for="pDate" id="lblDate">Preferred Date</label>
+          <input type="date" id="pDate" required>
+        </div>
+      </div>
+      <button type="submit" class="submit-btn" id="submitBtn">Confirm Appointment</button>
+      <div class="form-msg" id="formMsg"></div>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>Doctor Adinew Clinic</h4>
+      <p id="footDesc">Dedicated to compassionate, high-quality medical care for individuals and families in Wolaita Sodo.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="Facebook">f</a>
+        <a href="#" class="social-btn" aria-label="Telegram">T</a>
+        <a href="#" class="social-btn" aria-label="Phone">📞</a>
+      </div>
+    </div>
+    <div>
+      <h4 id="footLinks">Quick Links</h4>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Departments</a>
+      <a href="#doctors">Doctors</a>
+      <a href="#book">Book Appointment</a>
+    </div>
+    <div>
+      <h4 id="footContact">Contact Info</h4>
+      <p>📍 Wolaita Sodo, Ethiopia</p>
+      <p>📞 +251 911 ****</p>
+      <p>✉️ info@dradinewclinic.com</p>
+    </div>
+  </div>
+  <div class="bottom-credit">
+    <span>© 2026 Doctor Adinew Clinic. All rights reserved.</span>
+    <span class="designer-tag">Excellence in Healthcare</span>
+  </div>
+</footer>
+
+<!-- ==================== BILINGUAL CLINIC CHATBOT ==================== -->
+<button type="button" class="dac-chat-launcher" onclick="dacToggleChat()" aria-label="Open Clinic Assistant">
+  <span class="dac-pulse"></span>
+  <span id="dac-launcher-text">Clinic Assistant</span>
+</button>
+
+<div class="dac-chat-box" id="dac-chat-box">
+  <div class="dac-chat-header">
+    <div class="dac-header-info">
+      <div class="dac-bot-avatar">
+        <img src="doctor.jpg" alt="Dr. Adinew">
+      </div>
+      <div>
+        <h4 id="dac-title">Doctor Adinew Clinic</h4>
+        <small id="dac-subtitle">● Online • Virtual Assistant</small>
+      </div>
+    </div>
+    <div class="dac-header-actions">
+      <button type="button" class="dac-lang-switch" id="dac-lang-btn" onclick="dacToggleLang()">አማርኛ</button>
+      <button type="button" class="dac-close-btn" onclick="dacToggleChat()">&times;</button>
+    </div>
+  </div>
+
+  <div class="dac-messages" id="dac-messages"></div>
+  <div class="dac-quick-replies" id="dac-quick-replies"></div>
+
+  <form class="dac-input-bar" onsubmit="dacHandleForm(event)">
+    <input type="text" id="dac-input" placeholder="Ask a question or book..." autocomplete="off">
+    <button type="submit" class="dac-send-btn" aria-label="Send">&#10148;</button>
+  </form>
+</div>
+
+<script>
+// ==================== 1. MAIN PAGE LANGUAGE & BOOKING ====================
+let currentPageLang = "en";
+
+const PAGE_TRANSLATIONS = {
+  en: {
+    langBtn: "አማርኛ",
+    navHome: "Home", navAbout: "About", navServices: "Departments", navDoctors: "Doctors", navBook: "Contact", navCta: "Appointment",
+    heroBadge: "TRUSTED MEDICAL CARE",
+    heroTitle: 'Excellence in <span>Healthcare</span> With Compassionate Care',
+    heroSub: "Doctor Adinew Clinic delivers modern diagnostics, specialist consultations, and patient-centered treatment for families across our community.",
+    heroBtn1: "Book Appointment", heroBtn2: "Explore Services",
+    st1: "Years Experience", st2: "Patients Treated", st3: "Medical Support",
+    nextAvailLbl: "Next Available Slot", nextAvailTime: "Today, 2:30 PM",
+    docRole: "Lead Medical Director & Specialist",
+    qc1Tag: "Emergency Care", qc1Title: "24/7 Urgent Support", qc1Desc: "Immediate medical attention and rapid triage for urgent health concerns.",
+    qc2Tag: "Opening Hours", qc2Title: "Clinic Schedule", hr1Day: "Mon - Fri", hr2Day: "Saturday", hr3Day: "Sunday", hr3Time: "Emergency Only",
+    qc3Tag: "Visit Us", qc3Title: "Wolaita Sodo Location", qc3Desc: "Conveniently located with modern lab facilities and comfortable waiting rooms.", qc3Link: "Schedule a Visit →",
+    aboutTag: "ABOUT OUR CLINIC", aboutTitle: "Modern Medical Standards With Personal Care",
+    aboutSub: "Trusted by families in Wolaita Sodo for accurate diagnostics, ethical care, and continuous patient follow-up.",
+    aboutDesc: "Led by Dr. Adinew, our clinic combines experienced clinical judgment with modern laboratory and imaging services so patients get clear answers and effective treatment under one roof.",
+    ap1: "✓ Same-Day Lab Results", ap2: "✓ Qualified Specialists", ap3: "✓ Clean & Caring Environment", ap4: "✓ Affordable Family Care",
+    ahTitle: "Patient-First Promise", ahDesc: "Every patient receives unhurried consultation, clear explanations, and respectful medical attention from arrival to recovery.",
+    deptTag: "OUR SERVICES", deptHeadTitle: "Our Medical Departments",
+    deptHeadSub: "Comprehensive healthcare services delivered with modern diagnostic technology and experienced specialists.",
+    d1Title: "General Medicine", d1Desc: "Complete health checkups, chronic disease management, and primary family care.",
+    d2Title: "Pediatrics", d2Desc: "Gentle, specialized medical care, immunizations, and growth monitoring for children.",
+    d3Title: "Laboratory & Diagnostics", d3Desc: "Fast, accurate blood tests, ultrasound imaging, and same-day diagnostic results.",
+    d4Title: "Maternal & Family Health", d4Desc: "Prenatal consultations, women's wellness exams, and personalized family health guidance.",
+    bookTag: "ONLINE RESERVATION", bookTitle: "Book an Appointment",
+    bookSub: "Reserve your consultation online and our reception team will confirm your visit shortly.",
+    lblName: "Full Name", lblPhone: "Phone Number", lblDept: "Department", lblDate: "Preferred Date", submitBtn: "Confirm Appointment",
+    footDesc: "Dedicated to compassionate, high-quality medical care for individuals and families in Wolaita Sodo.",
+    footLinks: "Quick Links", footContact: "Contact Info"
+  },
+  am: {
+    langBtn: "English",
+    navHome: "መነሻ", navAbout: "ስለ እኛ", navServices: "ክፍሎች", navDoctors: "ሐኪሞች", navBook: "አድራሻ", navCta: "ቀጠሮ",
+    heroBadge: "ታማኝ የሕክምና አገልግሎት",
+    heroTitle: 'በርህራሄ የታገዘ <span>ዘመናዊ</span> የሕክምና አገልግሎት',
+    heroSub: "ዶ/ር አዲነው ክሊኒክ ለማህበረሰባችን እና ለቤተሰብ ዘመናዊ ምርመራ፣ የስፔሻሊስት ምክር እና ጥራት ያለው ሕክምና ይሰጣል።",
+    heroBtn1: "ቀጠሮ ይያዙ", heroBtn2: "አገልግሎቶችን ይመልከቱ",
+    st1: "ዓመታት ልምድ", st2: "ታካሚዎች ታክመዋል", st3: "የሕክምና ድጋፍ",
+    nextAvailLbl: "ቀጣይ ክፍት ሰዓት", nextAvailTime: "ዛሬ ከሰዓት 8:30",
+    docRole: "ዋና ሜዲካል ዳይሬክተር እና ስፔሻሊስት",
+    qc1Tag: "ድንገተኛ ሕክምና", qc1Title: "24/7 አስቸኳይ ድጋፍ", qc1Desc: "ለአስቸኳይ የጤና እክሎች ፈጣን የሕክምና እርዳታ እና ክትትል እንሰጣለን።",
+    qc2Tag: "የስራ ሰዓታት", qc2Title: "የክሊኒክ መርሃ ግብር", hr1Day: "ሰኞ - አርብ", hr2Day: "ቅዳሜ", hr3Day: "እሁድ", hr3Time: "ድንገተኛ ብቻ",
+    qc3Tag: "ይጎብኙን", qc3Title: "ወላይታ ሶዶ አድራሻ", qc3Desc: "ዘመናዊ ላቦራቶሪ እና ምቹ የመጠበቂያ ክፍል ያለው አመቺ ቦታ።", qc3Link: "ቀጠሮ ይያዙ →",
+    aboutTag: "ስለ ክሊኒካችን", aboutTitle: "ዘመናዊ የሕክምና ደረጃ ከሰብአዊ እንክብካቤ ጋር",
+    aboutSub: "በወላይታ ሶዶ ለትክክለኛ ምርመራ እና ለታማኝ የቤተሰብ ሕክምና ተመራጭ ክሊኒክ።",
+    aboutDesc: "በዶ/ር አዲነው የሚመራው ክሊኒካችን ልምድ ያለው የሕክምና ክህሎትን ከዘመናዊ የላቦራቶሪ ምርመራ ጋር በማጣመር የተሟላ አገልግሎት ይሰጣል።",
+    ap1: "✓ በዕለቱ የሚደርስ የላብራቶሪ ውጤት", ap2: "✓ ብቁ የሆኑ ስፔሻሊስቶች", ap3: "✓ ንጹህ እና አስተማማኝ አካባቢ", ap4: "✓ ተመጣጣኝ የቤተሰብ ሕክምና",
+    ahTitle: "ታካሚ-ተኮር ቃል ኪዳን", ahDesc: "እያንዳንዱ ታካሚ በቂ የምክር ጊዜ፣ ግልጽ ማብራሪያ እና የተከበረ የሕክምና እንክብካቤ ያገኛል።",
+    deptTag: "አገልግሎቶቻችን", deptHeadTitle: "የሕክምና ክፍሎቻችን",
+    deptHeadSub: "በዘመናዊ የምርመራ መሳሪያዎች እና ልምድ ባላቸው ባለሙያዎች የሚሰጥ የተሟላ የሕክምና አገልግሎት።",
+    d1Title: "ጠቅላላ ሕክምና", d1Desc: "የተሟላ የጤና ምርመራ፣ የረዥም ጊዜ በሽታዎች ክትትል እና የቤተሰብ ሕክምና።",
+    d2Title: "የሕጻናት ሕክምና", d2Desc: "ለሕጻናት የሚሰጥ ልዩ እንክብካቤ፣ ክትባቶች እና የእድገት ክትትል።",
+    d3Title: "ላቦራቶሪ እና ምርመራ", d3Desc: "ፈጣን እና ትክክለኛ የደም ምርመራ፣ አልትራሳውንድ እና የዕለቱ ውጤቶች።",
+    d4Title: "የእናቶች እና ቤተሰብ ጤና", d4Desc: "የቅድመ-ወሊድ ክትትል፣ የሴቶች ጤና ምርመራ እና የቤተሰብ ምክር።",
+    bookTag: "በኦንላይን ይመዝገቡ", bookTitle: "ቀጠሮ ይያዙ",
+    bookSub: "ቀጠሮዎን በኦንላይን ይመዝግቡ፤ አቀባበላችን በቅርቡ ደውሎ ያረጋግጥልዎታል።",
+    lblName: "ሙሉ ስም", lblPhone: "ስልክ ቁጥር", lblDept: "የሕክምና ክፍል", lblDate: "የተመረጠ ቀን (Preferred Date)", submitBtn: "ቀጠሮውን ያረጋግጡ",
+    footDesc: "በወላይታ ሶዶ ለሚገኙ ግለሰቦች እና ቤተሰቦች ጥራት ያለው የሕክምና አገልግሎት ለመስጠት የተቋቋመ።",
+    footLinks: "ፈጣን ማገናኛዎች", footContact: "አድራሻ"
+  }
+};
+
+function toggleLang() {
+  currentPageLang = currentPageLang === "en" ? "am" : "en";
+  const t = PAGE_TRANSLATIONS[currentPageLang];
+  for (const [id, val] of Object.entries(t)) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    if (id === "heroTitle") el.innerHTML = val;
+    else el.textContent = val;
+  }
+  if (window.dacSetLang) window.dacSetLang(currentPageLang);
+}
+
+function submitBooking(e) {
+  e.preventDefault();
+  const name = document.getElementById("pName").value.trim();
+  const phone = document.getElementById("pPhone").value.trim();
+  const dept = document.getElementById("pDept").value;
+  const date = document.getElementById("pDate").value;
+  const msgEl = document.getElementById("formMsg");
+
+  msgEl.style.display = "block";
+  msgEl.textContent = currentPageLang === "en"
+    ? `✅ Thank you, ${name}! Your ${dept} request for ${date} is received. We will call ${phone} shortly.`
+    : `✅ እናመሰግናለን ${name}! ለ${date} የ${dept} ቀጠሮ ጥያቄዎ ደርሷል። በ ${phone} በቅርቡ እንደውላለን።`;
+  document.getElementById("bookingForm").reset();
+}
+
+// ==================== 2. BILINGUAL CHATBOT WIDGET ====================
+(function() {
+  const CLINIC = {
+    phone: "+251 911 ****", // <-- Put full clinic phone number here
+    email: "info@dradinewclinic.com",
+    locationEn: "Wolaita Sodo, Ethiopia",
+    locationAm: "ወላይታ ሶዶ፣ ኢትዮጵያ"
+  };
+
+  const TEXT = {
+    en: {
+      launcher: "Clinic Assistant",
+      title: "Doctor Adinew Clinic",
+      subtitle: "● Online • Virtual Assistant",
+      langBtn: "አማርኛ",
+      placeholder: "Ask a question or book...",
+      welcome: "Hello! Welcome to Doctor Adinew Clinic.\nHow can I assist you today? You can ask about opening hours, emergency support, or book an appointment right here.",
+      quick: [
+        { label: "📅 Book Appointment", msg: "Book Appointment" },
+        { label: "🕒 Opening Hours", msg: "Opening Hours" },
+        { label: "🩺 Doctors & Care", msg: "Doctors and Services" },
+        { label: "🚨 Emergency Care", msg: "Emergency Contact" }
+      ],
+      askName: "Great! Let's book your appointment.\nPlease enter your Full Name (or type 'cancel' to stop):",
+      askPhone: "Thank you. What is your Phone Number? (e.g., 0911...)",
+      askDate: "Got it! What is your Preferred Date & Time? (e.g., Tomorrow at 2:30 PM)",
+      cancelled: "Booking cancelled. How else can I help you?",
+      confirmBooking: (b) =>
+        `✅ Appointment Request Received!\n\n👤 Name: ${b.name}\n📞 Phone: ${b.phone}\n🗓 Preferred Date: ${b.date}\n\nOur reception team will call you shortly to confirm. For urgent help, call ${CLINIC.phone}.`,
+      locationReply: `📍 Location: ${CLINIC.locationEn}\n🕒 Opening Hours:\n• Mon - Fri: 8:00 AM - 8:00 PM\n• Saturday: 8:30 AM - 6:00 PM\n• Sunday: Emergency Only\n📞 Phone: ${CLINIC.phone}`,
+      servicesReply: "👨‍⚕️ Lead Doctor: Dr. Adinew (15+ years experience, 5,000+ patients treated).\n\nDepartments: General Medicine, Pediatrics, Laboratory & Diagnostics, and Maternal & Family Health.\nWould you like to book an appointment?",
+      emergencyReply: `🚨 Emergency Care (24/7 Urgent Support):\nImmediate medical attention and rapid triage for urgent health concerns.\n\nPlease call ${CLINIC.phone} immediately or visit us in ${CLINIC.locationEn}.\n\n(Note: This chat assistant does not provide medical diagnoses.)`,
+      fallback: "I can help you with:\n• Booking an appointment\n• Clinic opening hours & location\n• Doctor & service info\n• 24/7 Emergency Care contact\n\nTap a quick button below or type 'Book Appointment'!"
+    },
+    am: {
+      launcher: "የክሊኒክ ረዳት",
+      title: "ዶ/ር አዲነው ክሊኒክ",
+      subtitle: "● ኦንላይን • ምናባዊ ረዳት",
+      langBtn: "English",
+      placeholder: "ጥያቄ ይጻፉ ወይም ቀጠሮ ይያዙ...",
+      welcome: "ሰላም! ወደ ዶ/ር አዲነው ክሊኒክ እንኳን በደህና መጡ።\nዛሬ እንዴት ልረዳዎት እችላለሁ? ስለ የስራ ሰዓት፣ ድንገተኛ ድጋፍ መጠየቅ ወይም ቀጠሮ መያዝ ይችላሉ።",
+      quick: [
+        { label: "📅 ቀጠሮ ለመያዝ", msg: "ቀጠሮ" },
+        { label: "🕒 የስራ ሰዓት እና አድራሻ", msg: "አድራሻ" },
+        { label: "🩺 ሐኪሞች እና አገልግሎት", msg: "አገልግሎት" },
+        { label: "🚨 ድንገተኛ ሕክምና", msg: "ድንገተኛ" }
+      ],
+      askName: "በጣም ጥሩ! ቀጠሮ እንያዝ።\nእባክዎ ሙሉ ስምዎን ይጻፉ (ለማቆም 'cancel' ይጻፉ)፦",
+      askPhone: "አመሰግናለሁ። ስልክ ቁጥርዎን ያስገቡ (ለምሳሌ 0911...)፦",
+      askDate: "ጥሩ! የተመረጠ ቀን እና ሰዓት (Preferred Date) ይጻፉ (ለምሳሌ ነገ ከሰዓት 8:30)፦",
+      cancelled: "ቀጠሮው ተሰርዟል። በሌላ ምን ልርዳዎ?",
+      confirmBooking: (b) =>
+        `✅ የቀጠሮ ጥያቄዎ ደርሶናል!\n\n👤 ስም: ${b.name}\n📞 ስልክ: ${b.phone}\n🗓 ቀን እና ሰዓት: ${b.date}\n\nየክሊኒካችን አቀባበል በቅርቡ ደውሎ ያረጋግጥልዎታል። ለአስቸኳይ ጉዳይ በ ${CLINIC.phone} ይደውሉ።`,
+      locationReply: `📍 አድራሻ: ${CLINIC.locationAm}\n🕒 የስራ ሰዓታት:\n• ሰኞ - አርብ: 8:00 AM - 8:00 PM\n• ቅዳሜ: 8:30 AM - 6:00 PM\n• እሁድ: ድንገተኛ ብቻ\n📞 ስልክ: ${CLINIC.phone}`,
+      servicesReply: "👨‍⚕️ ዋና ሐኪም: ዶ/ር አዲነው (ከ15+ ዓመት ልምድ እና ከ5,000+ በላይ ታካሚዎች)።\n\nክፍሎች: ጠቅላላ ሕክምና፣ የሕጻናት ሕክምና፣ ላቦራቶሪ እና የእናቶች ጤና። ቀጠሮ መያዝ ይፈልጋሉ?",
+      emergencyReply: `🚨 ድንገተኛ ሕክምና (24/7 አስቸኳይ ድጋፍ)፦\nእባክዎ ወዲያውኑ በ ${CLINIC.phone} ይደውሉ ወይም በ${CLINIC.locationAm} የሚገኘውን ክሊኒካችንን ይጎብኙ።\n\n(ማሳሰቢያ፡ ይህ ረዳት የሕክምና ምርመራ አይሰጥም።)`,
+      fallback: "በሚከተሉት ጉዳዮች ልረዳዎ እችላለሁ፦\n• ቀጠሮ ለመያዝ\n• የክሊኒኩን አድራሻ እና የስራ ሰዓት\n• ስለ ሐኪሞች እና አገልግሎት\n• 24/7 ድንገተኛ ስልክ ቁጥር\n\nከታች ያሉትን ቁልፎች ይጫኑ ወይም 'ቀጠሮ' ብለው ይጻፉ!"
+    }
+  };
+
+  let state = { open: false, lang: "en", initialized: false, step: null, booking: {} };
+
+  const box = document.getElementById("dac-chat-box");
+  const msgs = document.getElementById("dac-messages");
+  const quickBox = document.getElementById("dac-quick-replies");
+  const input = document.getElementById("dac-input");
+
+  function addMessage(text, sender) {
+    const div = document.createElement("div");
+    div.className = "dac-msg " + sender;
+    div.textContent = text;
+    msgs.appendChild(div);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function renderUI() {
+    const t = TEXT[state.lang];
+    document.getElementById("dac-launcher-text").textContent = t.launcher;
+    document.getElementById("dac-title").textContent = t.title;
+    document.getElementById("dac-subtitle").textContent = t.subtitle;
+    document.getElementById("dac-lang-btn").textContent = t.langBtn;
+    input.placeholder = t.placeholder;
+
+    quickBox.innerHTML = "";
+    t.quick.forEach(item => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "dac-quick-btn";
+      btn.textContent = item.label;
+      btn.onclick = () => {
+        addMessage(item.label, "user");
+        setTimeout(() => replyToUser(item.msg), 250);
+      };
+      quickBox.appendChild(btn);
+    });
+  }
+
+  function saveBookingNotification(bookingData) {
+    console.log("New Chat Booking:", bookingData);
+  }
+
+  function replyToUser(raw) {
+    const t = TEXT[state.lang];
+    const text = raw.trim();
+    const lower = text.toLowerCase();
+
+    if (lower === "cancel" || text === "ሰርዝ") {
+      state.step = null;
+      state.booking = {};
+      return addMessage(t.cancelled, "bot");
+    }
+
+    if (state.step === "name") {
+      state.booking.name = text;
+      state.step = "phone";
+      return addMessage(t.askPhone, "bot");
+    }
+    if (state.step === "phone") {
+      state.booking.phone = text;
+      state.step = "date";
+      return addMessage(t.askDate, "bot");
+    }
+    if (state.step === "date") {
+      state.booking.date = text;
+      const done = { ...state.booking };
+      state.step = null;
+      state.booking = {};
+      saveBookingNotification(done);
+      return addMessage(t.confirmBooking(done), "bot");
+    }
+
+    if (/(book|appoint|slot|schedule|ቀጠሮ)/.test(lower)) {
+      state.step = "name";
+      state.booking = {};
+      return addMessage(t.askName, "bot");
+    }
+    if (/(where|locat|address|wolaita|sodo|hour|open|time|schedul|አድራሻ|ቦታ|ሰዓት)/.test(lower)) {
+      return addMessage(t.locationReply, "bot");
+    }
+    if (/(doctor|adinew|service|depart|care|clinic|ሐኪም|አገልግሎት)/.test(lower)) {
+      return addMessage(t.servicesReply, "bot");
+    }
+    if (/(emergen|urgent|call|phone|contact|email|ድንገተኛ|ስልክ)/.test(lower)) {
+      return addMessage(t.emergencyReply, "bot");
+    }
+    if (/(hi|hello|hey|selam|ሰላም)/.test(lower)) {
+      return addMessage(t.welcome, "bot");
+    }
+
+    return addMessage(t.fallback, "bot");
+  }
+
+  window.dacToggleChat = function() {
+    state.open = !state.open;
+    box.classList.toggle("open", state.open);
+    if (state.open && !state.initialized) {
+      state.initialized = true;
+      renderUI();
+      addMessage(TEXT[state.lang].welcome, "bot");
+    }
+    if (state.open) input.focus();
+  };
+
+  window.dacSetLang = function(lang) {
+    if (state.lang === lang) return;
+    state.lang = lang;
+    state.step = null;
+    renderUI();
+    if (state.initialized) addMessage(TEXT[state.lang].welcome, "bot");
+  };
+
+  window.dacToggleLang = function() {
+    window.dacSetLang(state.lang === "en" ? "am" : "en");
+  };
+
+  window.dacHandleForm = function(e) {
+    e.preventDefault();
+    const val = input.value.trim();
+    if (!val) return;
+    addMessage(val, "user");
+    input.value = "";
+    setTimeout(() => replyToUser(val), 250);
+  };
+
+  renderUI();
+})();
+</script>
+</body>
+</html>
