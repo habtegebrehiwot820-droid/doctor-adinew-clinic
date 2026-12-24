@@ -202,7 +202,7 @@
     <div>
       <span class="badge" id="heroBadge">TRUSTED MEDICAL CARE</span>
       <h1 id="heroTitle">Excellence in <span>Healthcare</span> With Compassionate Care</h1>
-      <p id="heroSub">Doctor Adinew Clinic delivers modern diagnostics, specialist consultations, and patient-centered treatment for families across our community.</p>
+      <p id="clinic-subtitle">Doctor Adinew Clinic delivers modern diagnostics, specialist consultations, and patient-centered treatment for families across our community.</p>
       <div class="hero-btns">
         <a href="#book" class="btn-primary" id="heroBtn1">Book Appointment</a>
         <a href="#services" class="btn-outline" id="heroBtn2">Explore Services</a>
@@ -691,6 +691,48 @@ function submitBooking(e) {
 
   renderUI();
 })();
+</script>
+ <script>
+  let cmsData = null;
+
+  async function loadClinicCMS() {
+    try {
+      // Capital 'D' matches your Data/content.json folder on GitHub
+      const res = await fetch('Data/content.json?v=' + Date.now());
+      if (!res.ok) return;
+      cmsData = await res.json();
+      updateCMSText();
+    } catch (err) {
+      console.error('CMS fetch error:', err);
+    }
+  }
+
+  function updateCMSText() {
+    if (!cmsData) return;
+    // Detects if Amharic is active on the page
+    const isAmharic = document.documentElement.lang === 'am' || 
+                      document.body.classList.contains('lang-am');
+
+    const titleEl = document.getElementById('clinic-title');
+    if (titleEl) {
+      titleEl.textContent = isAmharic ? (cmsData.title_am || cmsData.title_en) : cmsData.title_en;
+    }
+
+    const subEl = document.getElementById('clinic-subtitle');
+    if (subEl) {
+      subEl.textContent = isAmharic ? (cmsData.subtitle_am || cmsData.subtitle_en) : cmsData.subtitle_en;
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    loadClinicCMS();
+    // Re-apply CMS text whenever the user clicks your Amharic/English toggle button
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('[onclick*="lang"], [onclick*="Lang"], #langToggle, .lang-btn')) {
+        setTimeout(updateCMSText, 50);
+      }
+    });
+  });
 </script>
 </body>
 </html>
