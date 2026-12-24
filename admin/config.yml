@@ -1,1 +1,22 @@
+backend:
+  name: github
+  repo: habtegebrehiwot820-droid/doctor-adinew-clinic
+  branch: main
+  base_url: https://workers.dev
+
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  - name: "clinic_info"
+    label: "Clinic Website Content"
+    files:
+      - name: "general"
+        label: "Main Page Text (English & Amharic)"
+        file: "Data/content.json"
+        fields:
+          - { label: "Clinic Name (English)", name: "title_en", widget: "string", default: "Doctor Adinew Clinic" }
+          - { label: "Clinic Name (Amharic)", name: "title_am", widget: "string", default: "ዶክተር አዲነው ክሊኒክ" }
+          - { label: "Hero Subtitle (English)", name: "subtitle_en", widget: "text" }
+          - { label: "Hero Subtitle (Amharic)", name: "subtitle_am", widget: "text" }
 
