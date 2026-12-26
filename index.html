@@ -216,8 +216,8 @@
         <a href="#services" class="btn-outline" id="heroBtn2">Explore Services</a>
       </div>
       <div class="stats">
-        <div class="stat-item"><h3>15+</h3><p id="st1">Years Experience</p></div>
-        <div class="stat-item"><h3>5,000+</h3><p id="st2">Patients Treated</p></div>
+        <div class="stat-item"><h3 class="stat-counter" data-start="10" data-target="15" data-suffix="+">10+</h3><p id="st1">Years Experience</p></div>
+        <div class="stat-item"><h3 class="stat-counter" data-start="3000" data-target="5000" data-suffix="+">3,000+</h3><p id="st2">Patients Treated</p></div>
         <div class="stat-item"><h3>24/7</h3><p id="st3">Medical Support</p></div>
       </div>
     </div>
@@ -757,6 +757,30 @@ function submitBooking(e) {
       }
     });
   });
+    // ... (your existing chatbot and language functions are above this) ...
+
+  function animateCounters() {
+    document.querySelectorAll('.stat-counter').forEach(counter => {
+      const start = +counter.dataset.start;
+      const target = +counter.dataset.target;
+      const suffix = counter.dataset.suffix || '';
+      const duration = 1200;
+      const startTime = performance.now();
+
+      function update(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const easeOut = 1 - Math.pow(1 - progress, 3);
+        const current = Math.floor(start + (target - start) * easeOut);
+        counter.textContent = current.toLocaleString() + suffix;
+        if (progress < 1) requestAnimationFrame(update);
+        else counter.textContent = target.toLocaleString() + suffix;
+      }
+
+      requestAnimationFrame(update);
+    });
+  }
+  window.addEventListener('DOMContentLoaded', animateCounters);
 </script>
 </body>
 </html>
+
